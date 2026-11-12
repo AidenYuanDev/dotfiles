@@ -103,7 +103,7 @@ case ${chosen} in
         ;;
     $lock)
 		if [[ -x '/usr/bin/betterlockscreen' ]]; then
-			betterlockscreen -l
+			sh /home/aiden/.config/sxhkd/scripts/lockscreen.sh
 		elif [[ -x '/usr/bin/i3lock' ]]; then
 			i3lock
 		fi

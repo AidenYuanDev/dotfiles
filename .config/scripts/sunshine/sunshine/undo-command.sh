@@ -29,4 +29,4 @@ sh ~/.config/polybar/launch.sh &
 # ============================================================
 # Lock screen
 # ============================================================
-i3lock -i /home/aiden/Pictures/wallpaper/girl_glance_wreath_887235_300x168.jpg --scale
+sh /home/aiden/.config/sxhkd/scripts/lockscreen.sh

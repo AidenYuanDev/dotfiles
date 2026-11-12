@@ -7,6 +7,7 @@
  **/
 
 configuration {
+    monitor:                    "primary";
 	/*---------- General setting ----------*/
 	modi: "drun,run,filebrowser,window";
 	case-sensitive: false;

@@ -8,30 +8,29 @@ pgrep -x sxhkd >/dev/null || sxhkd &
 
 # Display settings
 bspc monitor DP-0 --remove
-xrandr --output DP-0 --off 
+xrandr --output DP-0 --off
 xrandr --output DP-2 --primary --mode 2560x1600 --rate 240
 # xrandr --output DP-2 --primary --mode 3840x2160 --rate 60
 
 # Desktop workspaces
-bspc monitor DP-2 -d I II III IV V
+bspc monitor DP-2 -d I II III IV V VI VII VIII IX X
 
 # System tray
 pgrep -x snixembed >/dev/null || snixembed -p 9999 &
 
 # Status bar
-sh ~/.config/polybar/launch.sh 
+sh ~/.config/polybar/launch.sh
 
 # Subshine
-xhost +SI:localuser:aide
+xhost +SI:localuser:aiden
 
 # ============================================================
 #  User Applications
 # ============================================================
 pgrep -x fcitx5 >/dev/null || fcitx5 &
 pgrep -x Snipaste >/dev/null || Snipaste &
-pgrep -x kdeconnect-indicator >/dev/null || kdeconnect-indicator &
-pgrep -x sunshine >/dev/null || sunshine &
-pgrep -x deskflow >/dev/null || deskflow &>/dev/null &
+systemctl --user start app-dev.lizardbyte.app.Sunshine.service &
+# pgrep -x deskflow >/dev/null || deskflow &>/dev/null &
 
 # ============================================================
 # Window Beautification
@@ -60,4 +59,4 @@ asusctl leds set off
 # ============================================================
 # Lock screen
 # ============================================================
-i3lock -i /home/aiden/Pictures/wallpaper/girl_glance_wreath_887235_300x168.jpg --scale
+sh /home/aiden/.config/sxhkd/scripts/lockscreen.sh

@@ -30,7 +30,7 @@ POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
 # ============================================================
 alias make='make -j$(nproc)'
 
-# Use kitty ssh integration when inside kitty terminal
+#Use kitty ssh integration when inside kitty terminal
 if [[ "$TERM" == "xterm-kitty" ]]; then
     alias ssh="kitty +kitten ssh"
 fi
