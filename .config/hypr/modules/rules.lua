@@ -31,3 +31,11 @@ hl.window_rule({
     match = { class = "^(steam_app_\\d+|.*\\.exe)$" },
     immediate = true,
 })
+
+hl.window_rule({
+    -- 终端 7% 透明、不模糊（同原 picom 的 term-opacity 0.93）
+    name  = "terminal-opacity",
+    match = { class = "^(kitty|Alacritty|st-256color)$" },
+    opacity = "0.93",
+    no_blur = true,
+})

@@ -11,14 +11,14 @@ configuration {
 }
 
 /*****----- Global Properties -----*****/
+@import "~/.config/rofi/colors/matugen.rasi"
 * {
     font:                        "JetBrains Mono Nerd Font 11";
-    background:                  #181825;
-    background-alt:              #181825;
-    foreground:                  #cdd6f4;
-    selected:                    #11111b;
-    active:                      #89b4fa;
-    urgent:                      #11111b;
+    /* 颜色来自 matugen；这套样式里 selected/urgent 用的是更深的底色 */
+    background-alt:              @background;
+    selected:                    @background-dark;
+    active:                      @primary;
+    urgent:                      @background-dark;
 }
 
 /*****----- Main Window -----*****/

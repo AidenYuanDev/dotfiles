@@ -1,0 +1,20 @@
+# 由 matugen 生成，勿手改；改 ~/.config/matugen/templates/mako
+font=Hack Nerd Font 12
+background-color={{colors.surface_container.default.hex}}
+text-color={{colors.on_surface.default.hex}}
+border-color={{colors.primary.default.hex}}
+progress-color=over {{colors.surface_container_high.default.hex}}
+border-size=2
+border-radius=12
+padding=12
+margin=12
+width=380
+default-timeout=5000
+anchor=top-right
+
+[urgency=low]
+border-color={{colors.outline_variant.default.hex}}
+
+[urgency=critical]
+border-color={{colors.error.default.hex}}
+default-timeout=0

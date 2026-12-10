@@ -1,12 +1,14 @@
--- Catppuccin Mocha，对应原 polybar/picom 配色
+-- 颜色来自 matugen 生成的 colors.lua（入口：~/.config/scripts/theme.sh）
+local c = require("modules.colors")
+
 hl.config({
     general = {
         gaps_in     = 6,   -- 相邻窗口间距 12，同 bspwm window_gap
         gaps_out    = 12,
         border_size = 2,
         col = {
-            active_border   = { colors = { "rgba(cba6f7ee)", "rgba(89b4faee)" }, angle = 45 },
-            inactive_border = "rgba(585b70aa)",
+            active_border   = { colors = { c.primary, c.tertiary }, angle = 45 },
+            inactive_border = c.outline_variant,
         },
         resize_on_border = true,
         allow_tearing    = true,   -- 只对 rules.lua 里标了 immediate 的窗口（游戏）生效
@@ -18,7 +20,7 @@ hl.config({
         rounding_power = 2,
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
-        shadow = { enabled = true, range = 16, render_power = 3, color = 0xee11111b },
+        shadow = { enabled = true, range = 16, render_power = 3, color = c.shadow },
         blur   = { enabled = true, size = 5, passes = 2, vibrancy = 0.1696 },
     },
 

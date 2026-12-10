@@ -1,9 +1,9 @@
-# Catppuccin Mocha，与 waybar 一致
+# 由 matugen 生成，勿手改；改 ~/.config/matugen/templates/mako
 font=Hack Nerd Font 12
-background-color=#1e1e2e
-text-color=#cdd6f4
-border-color=#cba6f7
-progress-color=over #313244
+background-color=#211e24
+text-color=#e8e0e8
+border-color=#d8bafa
+progress-color=over #2c292f
 border-size=2
 border-radius=12
 padding=12
@@ -13,8 +13,8 @@ default-timeout=5000
 anchor=top-right
 
 [urgency=low]
-border-color=#585b70
+border-color=#4a454e
 
 [urgency=critical]
-border-color=#f38ba8
+border-color=#ffb4ab
 default-timeout=0
