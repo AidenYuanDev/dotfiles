@@ -9,7 +9,7 @@ hl.config({
             inactive_border = "rgba(585b70aa)",
         },
         resize_on_border = true,
-        allow_tearing    = false,
+        allow_tearing    = true,   -- 只对 rules.lua 里标了 immediate 的窗口（游戏）生效
         layout           = "dwindle",
     },
 
@@ -28,7 +28,8 @@ hl.config({
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
         disable_splash_rendering = true,
-        disable_scale_notification = true,  -- Sunshine 各种分辨率下 1.25 不整除时会自动换邻近值
+        disable_scale_notification = true,
+        vrr = 1,  -- 全局可变刷新率（若桌面上出现闪烁/鼠标卡顿，改成 2 = 仅全屏）  -- Sunshine 各种分辨率下 1.25 不整除时会自动换邻近值
     },
 
     layers = { allow_new_top_layers_over_existing_fullscreen = true },

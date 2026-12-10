@@ -24,3 +24,10 @@ hl.window_rule({
     float = true,
     pin   = true,
 })
+
+hl.window_rule({
+    -- 游戏帧数超过刷新率时允许撕裂，换最低延迟（Wine/Proton 游戏的 class 是 xxx.exe 或 steam_app_N）
+    name  = "games-tearing",
+    match = { class = "^(steam_app_\\d+|.*\\.exe)$" },
+    immediate = true,
+})

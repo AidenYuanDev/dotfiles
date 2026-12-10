@@ -23,3 +23,6 @@ hl.env("GLFW_IM_MODULE", "ibus")
 
 -- Firefox NVIDIA 硬解（原 .xprofile）
 hl.env("MOZ_DISABLE_RDD_SANDBOX", "1")
+
+-- Steam 客户端界面跟随 1.25 缩放
+hl.env("STEAM_FORCE_DESKTOPUI_SCALING", "1.25")
