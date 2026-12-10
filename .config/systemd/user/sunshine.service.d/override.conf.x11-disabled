@@ -1,4 +1,0 @@
-[Service]
-Environment=DISPLAY=:0
-
-ExecStartPre=/bin/sh -c 'until xset q >/dev/null 2>&1; do sleep 1; done'

@@ -11,14 +11,9 @@ DEST_DIR="$(realpath "$(dirname "$0")")"
 BACKUP_ITEMS=(
   ".config/alacritty"
   ".config/kitty"
-  ".config/bspwm"
-  ".config/picom"
-  ".config/polybar"
   ".config/rofi"
-  ".config/sxhkd"
   ".config/hypr"
   ".config/waybar"
-  ".config/systemd/user/sunshine.service.d"
   ".config/fcitx5/conf/classicui.conf"
   ".config/scripts"
   ".config/ccstatusline"
@@ -27,16 +22,10 @@ BACKUP_ITEMS=(
   ".local/share/fcitx5/themes"
   ".zshrc"
   ".zshenv"
-  ".xprofile"
-  ".xinitrc"
-  ".Xresources"
 )
 
 # Absolute system paths, stored under etc/ in the repo (restore with sudo)
 SYSTEM_ITEMS=(
-  "/etc/X11/xorg.conf.d/10-nvidia-drm.conf"
-  "/etc/X11/xorg.conf.d/30-virtual-display.conf"
-  "/etc/X11/edid/virtual-display-240.bin"
   "/etc/udev/rules.d/61-nvidia-dgpu-symlink.rules"
   "/etc/sddm.conf.d/autologin.conf"
 )

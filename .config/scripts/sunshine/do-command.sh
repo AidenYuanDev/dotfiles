@@ -1,13 +1,11 @@
 #!/bin/bash
-# 分发器：按当前会话调用 x11/ 或 hyprland/ 下的 do 脚本（Sunshine global_prep_cmd 指向这里）
-dir=$(dirname "$(realpath "$0")")
-if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -d "$XDG_RUNTIME_DIR/hypr" ]; then
-  # systemd 用户环境里的签名可能过期：取最新的 Hyprland 实例
-  HYPRLAND_INSTANCE_SIGNATURE=$(ls -t "$XDG_RUNTIME_DIR/hypr" | head -1)
-fi
-if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -S "$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket.sock" ]; then
-  export HYPRLAND_INSTANCE_SIGNATURE
-  exec bash "$dir/hyprland/do-command.sh"
-else
-  exec bash "$dir/x11/do-command.sh"
-fi
+# Sunshine 连接（global_prep_cmd do）：建 headless 输出 SUNSHINE，按客户端分辨率/帧率设置，关掉内屏（工作区自动搬到 SUNSHINE）。
+# 模式写进状态文件，由 ~/.config/hypr/modules/monitors.lua 读取，这样串流期间重载配置也不会把内屏开回来。
+state="$XDG_RUNTIME_DIR/hypr-sunshine-mode"
+echo "${SUNSHINE_CLIENT_WIDTH:-1920}x${SUNSHINE_CLIENT_HEIGHT:-1080}@${SUNSHINE_CLIENT_FPS:-60}" > "$state"
+
+hyprctl -j monitors all | jq -e '.[] | select(.name == "SUNSHINE")' >/dev/null \
+  || hyprctl output create headless SUNSHINE
+hyprctl reload
+
+asusctl leds set off

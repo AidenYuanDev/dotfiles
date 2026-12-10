@@ -74,10 +74,10 @@ run_cmd() {
 			amixer set Master mute
 			systemctl suspend
 		elif [[ $1 == '--logout' ]]; then
-			if [[ "$DESKTOP_SESSION" == 'openbox' ]]; then
+			if [[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]]; then
+				hyprctl dispatch 'hl.dsp.exit()'
+			elif [[ "$DESKTOP_SESSION" == 'openbox' ]]; then
 				openbox --exit
-			elif [[ "$DESKTOP_SESSION" == 'bspwm' ]]; then
-				bspc quit
 			elif [[ "$DESKTOP_SESSION" == 'i3' ]]; then
 				i3-msg exit
 			elif [[ "$DESKTOP_SESSION" == 'plasma' ]]; then
@@ -102,11 +102,7 @@ case ${chosen} in
 		run_cmd --hibernate
         ;;
     $lock)
-		if [[ -x '/usr/bin/betterlockscreen' ]]; then
-			sh /home/aiden/.config/sxhkd/scripts/lockscreen.sh
-		elif [[ -x '/usr/bin/i3lock' ]]; then
-			i3lock
-		fi
+		loginctl lock-session  # hypridle 调起 hyprlock
         ;;
     $suspend)
 		run_cmd --suspend

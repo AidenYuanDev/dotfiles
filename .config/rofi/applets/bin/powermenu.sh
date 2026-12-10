@@ -90,9 +90,9 @@ confirm_run () {
 # Execute Command
 run_cmd() {
 	if [[ "$1" == '--opt1' ]]; then
-		sh /home/aiden/.config/sxhkd/scripts/lockscreen.sh
+		loginctl lock-session  # hypridle 调起 hyprlock
 	elif [[ "$1" == '--opt2' ]]; then
-		confirm_run 'kill -9 -1'
+		confirm_run "hyprctl dispatch hl.dsp.exit()"
 	elif [[ "$1" == '--opt3' ]]; then
 		confirm_run 'mpc -q pause' 'amixer set Master mute' 'systemctl suspend'
 	elif [[ "$1" == '--opt4' ]]; then

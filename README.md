@@ -4,10 +4,9 @@
 
 - alacritty
 - nvim
-- polybar
-- sxhkd
-- bspwm
-- picom
+- hyprland (Lua config)
+- waybar
+- hyprlock / hypridle / hyprpaper
 - rofi
 
 ![preview](image/preview.png)

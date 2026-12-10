@@ -1,13 +1,9 @@
 #!/bin/bash
-# 分发器：按当前会话调用 x11/ 或 hyprland/ 下的 undo 脚本（Sunshine global_prep_cmd 指向这里）
-dir=$(dirname "$(realpath "$0")")
-if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -d "$XDG_RUNTIME_DIR/hypr" ]; then
-  # systemd 用户环境里的签名可能过期：取最新的 Hyprland 实例
-  HYPRLAND_INSTANCE_SIGNATURE=$(ls -t "$XDG_RUNTIME_DIR/hypr" | head -1)
-fi
-if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] && [ -S "$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket.sock" ]; then
-  export HYPRLAND_INSTANCE_SIGNATURE
-  exec bash "$dir/hyprland/undo-command.sh"
-else
-  exec bash "$dir/x11/undo-command.sh"
-fi
+# Sunshine 断开（global_prep_cmd undo）：删状态文件 → 重载（内屏回来）→ 删 headless 输出（工作区搬回内屏）→ 锁屏
+rm -f "$XDG_RUNTIME_DIR/hypr-sunshine-mode"
+hyprctl reload
+sleep 1
+hyprctl output remove SUNSHINE
+
+asusctl leds set off
+loginctl lock-session
