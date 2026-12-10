@@ -24,6 +24,7 @@ BACKUP_ITEMS=(
   ".config/gtk-4.0/gtk.css"
   ".config/systemd/user/hyprland-session.target"
   ".config/systemd/user/app-dev.lizardbyte.app.Sunshine.service.d"
+  ".config/systemd/user/swaync.service.d"
   ".config/fcitx5/conf/classicui.conf"
   ".config/scripts"
   ".config/ccstatusline"

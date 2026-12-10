@@ -44,4 +44,7 @@ hyprctl -j monitors all | jq -e '.[] | select(.name == "SUNSHINE")' >/dev/null \
   || hyprctl output create headless SUNSHINE
 hyprctl reload
 
+# 控制中心按串流屏幕的逻辑高度切换布局（手机 → 紧凑版）
+~/.config/scripts/swaync-layout.sh
+
 asusctl leds set off

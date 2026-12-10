@@ -32,9 +32,16 @@
 .widget-buttons-grid {
   padding: 6px 8px 0;
 }
+.widget-buttons-grid flowboxchild {
+  padding: 0;
+  min-width: 0;
+}
 .widget-buttons-grid flowboxchild > button {
   font-size: 18px;
   min-height: 40px;
+  min-width: 0;
+  padding: 0;
+  margin: 3px;
   border-radius: 12px;
 }
 .widget-buttons-grid flowboxchild > button.toggle:checked {
