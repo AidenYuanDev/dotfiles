@@ -106,8 +106,8 @@
           "command": "sh -c 'swaync-client -cp; pavucontrol'"
         },
         {
-          "label": "󰺮",
-          "command": "sh -c 'swaync-client -cp; sleep 0.3; ~/.config/scripts/snipaste-snip.sh'"
+          "label": "󰌌",
+          "command": "sh -c 'swaync-client -cp; ~/.config/scripts/keybinds.sh'"
         }
       ]
     }
