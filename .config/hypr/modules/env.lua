@@ -9,6 +9,10 @@ hl.env("XCURSOR_THEME", "Bibata-Modern-TokyoNight")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
+-- GTK 主题：显式指定，覆盖 X 时代残留在 systemd 用户环境里的 GTK_THEME=Tokyonight-Dark-BL
+-- （Linger=yes，用户管理器不随会话重启；旧值会让 matugen 的 gtk.css 配色失效）
+hl.env("GTK_THEME", "adw-gtk3-dark")
+
 -- 工具包走 Wayland
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")

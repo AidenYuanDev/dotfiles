@@ -2,7 +2,7 @@
 -- 挂了会自动重启，日志用 journalctl --user -u <服务名> 查看。
 -- 这里先把会话环境导入 systemd，再拉起 hyprland-session.target → graphical-session.target。
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE DISPLAY XMODIFIERS QT_IM_MODULE"
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE DISPLAY XMODIFIERS QT_IM_MODULE GTK_THEME"
         .. " && systemctl --user start hyprland-session.target")
 
     -- XWayland 程序按 1.25 倍渲染（force_zero_scaling 下由程序自己缩放）
