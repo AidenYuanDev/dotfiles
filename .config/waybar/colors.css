@@ -1,7 +1,7 @@
 /* 由 matugen 生成，勿手改 */
-@define-color bg       #211e24;
-@define-color fg       #e8e0e8;
-@define-color primary  #d8bafa;
-@define-color occupied #f2b7c0;
-@define-color alert    #ffb4ab;
-@define-color disabled #4a454e;
+@define-color bg       #24273a;
+@define-color fg       #cad3f5;
+@define-color primary  #c6a0f6;
+@define-color occupied #eed49f;
+@define-color alert    #ed8796;
+@define-color disabled #5b6078;

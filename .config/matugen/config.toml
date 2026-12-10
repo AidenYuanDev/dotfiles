@@ -11,6 +11,12 @@ yellow  = { color = "#f9e2af", blend = false }
 blue    = { color = "#89b4fa", blend = false }
 magenta = { color = "#f5c2e7", blend = false }
 cyan    = { color = "#94e2d5", blend = false }
+# nvim（NvChad）语法高亮额外用到的颜色
+purple   = { color = "#cba6f7", blend = false }
+orange   = { color = "#fab387", blend = false }
+teal     = { color = "#94e2d5", blend = false }
+sky      = { color = "#89dceb", blend = false }
+lavender = { color = "#b4befe", blend = false }
 
 [templates.hyprland]
 input_path  = '~/.config/matugen/templates/hyprland-colors.lua'
@@ -47,3 +53,8 @@ output_path = '~/.config/gtk-3.0/gtk.css'
 [templates.gtk4]
 input_path  = '~/.config/matugen/templates/gtk.css'
 output_path = '~/.config/gtk-4.0/gtk.css'
+
+[templates.nvchad]
+input_path  = '~/.config/matugen/templates/nvchad.lua'
+output_path = '~/.config/nvim/lua/themes/matugen.lua'
+post_hook   = '~/.config/matugen/reload-nvim.sh'

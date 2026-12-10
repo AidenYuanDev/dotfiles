@@ -33,9 +33,9 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    -- 终端 7% 透明、不模糊（同原 picom 的 term-opacity 0.93）
+    -- 终端 3% 透明、不模糊（原 picom 是 0.93；nvim 背景透明后 0.93 会把壁纸的暖色混进来、显得发灰）
     name  = "terminal-opacity",
     match = { class = "^(kitty|Alacritty|st-256color)$" },
-    opacity = "0.93",
+    opacity = "0.97",
     no_blur = true,
 })
