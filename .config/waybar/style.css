@@ -40,12 +40,17 @@ tooltip label { color: @fg; font-size: 15px; }
 /* 左右两端的模块 */
 #clock,
 #custom-asus-profile, #custom-gpu, #temperature, #memory,
-#network, #bluetooth, #pulseaudio, #battery, #custom-notification {
+#network, #bluetooth, #pulseaudio, #battery, #custom-notification, #custom-status {
     padding: 0 10px;
 }
 #clock               { padding-left: 20px; color: @primary; }
 #custom-notification { padding-right: 20px; }
 #tray                { padding: 0 10px; }
+
+/* 抽屉入口：平时是普通前景色；展开时、或有警告时上色 */
+#group-status.expanded #custom-status { color: @primary; }
+#custom-status.warning  { color: @occupied; }
+#custom-status.critical { color: @alert; }
 
 /* 平时用柔和的前景色，只有需要注意的时候才上颜色 */
 #custom-asus-profile.performance { color: @primary; }

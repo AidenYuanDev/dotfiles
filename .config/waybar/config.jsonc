@@ -1,4 +1,4 @@
-// 左：时钟｜中：工作区圆点｜右：性能模式、显卡、CPU 温度、内存、Wi-Fi、蓝牙、音量、电池、托盘、通知（控制中心）
+// 左：时钟｜中：工作区圆点｜右：托盘、系统信息抽屉（点击展开性能模式、显卡、CPU 温度、内存、Wi-Fi、蓝牙、音量、电池）、通知（控制中心）
 {
     // 同原 polybar（override-redirect + wm-restack）：放在窗口下层、不占位置，
     // 空工作区看得到，有窗口时被窗口盖住
@@ -13,11 +13,29 @@
 
     "modules-left": ["clock"],
     "modules-center": ["hyprland/workspaces"],
-    "modules-right": [
-        "custom/asus-profile", "custom/gpu", "temperature", "memory",
-        "network", "bluetooth", "pulseaudio", "battery",
-        "tray", "custom/notification"
-    ],
+    "modules-right": ["tray", "group/status", "custom/notification"],
+
+    // 系统信息收进一个抽屉：平时只露出 custom/status（有警告时变色），点击向左展开，鼠标移开收起
+    "group/status": {
+        "orientation": "inherit",
+        "drawer": {
+            "click-to-reveal": true,
+            "transition-left-to-right": false,
+            "transition-duration": 250,
+            "children-class": "status-child"
+        },
+        "modules": [
+            "custom/status",
+            "custom/asus-profile", "custom/gpu", "temperature", "memory",
+            "network", "bluetooth", "pulseaudio", "battery"
+        ]
+    },
+
+    "custom/status": {
+        "exec": "~/.config/scripts/waybar/status.sh",
+        "return-type": "json",
+        "interval": 5
+    },
 
     "hyprland/workspaces": {
         "format": "",
