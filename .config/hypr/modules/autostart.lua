@@ -1,4 +1,4 @@
--- 常驻程序（waybar、hyprpaper、hypridle、hyprpolkitagent、mako、Sunshine）都由 systemd 用户服务管理：
+-- 常驻程序（waybar、hyprpaper、hypridle、hyprpolkitagent、swaync、Sunshine）都由 systemd 用户服务管理：
 -- 挂了会自动重启，日志用 journalctl --user -u <服务名> 查看。
 -- 这里先把会话环境（--all：Hyprland 的全部环境变量，免得 systemd 里残留旧值）导入 systemd，再拉起 hyprland-session.target → graphical-session.target。
 hl.on("hyprland.start", function()

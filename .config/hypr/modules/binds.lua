@@ -78,9 +78,13 @@ hl.bind("CTRL + " .. mod .. " + C", sh("~/.config/scripts/snipaste-snip.sh"))
 hl.bind("CTRL + " .. mod .. " + V", sh("Snipaste paste --clipboard"))
 hl.bind("Print", sh('mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png'))
 
--- ROG：alt+F2/F3 切换性能模式
-hl.bind("ALT + F2", sh("asusctl -p"))
-hl.bind("ALT + F3", sh("asusctl -n"))
+-- ROG 性能模式：alt+F2 显示当前模式，alt+F3 切到下一个（waybar 上的图标会同步刷新）
+hl.bind("ALT + F2", sh("~/.config/scripts/waybar/asus-profile.sh show"))
+hl.bind("ALT + F3", sh("~/.config/scripts/waybar/asus-profile.sh next"))
+
+-- 控制中心（swaync）：开关面板 / 勿扰
+hl.bind(mod .. " + N",         sh("swaync-client -t -sw"))
+hl.bind(mod .. " + SHIFT + N", sh("swaync-client -d -sw"))
 
 -- 音量 / 亮度 / 媒体
 hl.bind("XF86AudioRaiseVolume",  sh("pamixer -i 5"),  { locked = true, repeating = true })

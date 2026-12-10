@@ -1,0 +1,18 @@
+/* 由 matugen 生成，勿手改；改 ~/.config/matugen/templates/swaync-colors.css */
+:root {
+  --cc-bg: #292d3e;
+  --noti-border-color: #515566;
+  --noti-bg: 51, 55, 72;
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: #2f3344;
+  --noti-bg-hover: #3c4051;
+  --noti-bg-focus: #3c4051;
+  --noti-close-bg: #3c4051;
+  --noti-close-bg-hover: #515566;
+  --text-color: #ffffff;
+  --text-color-disabled: #5b5f70;
+  --bg-selected: #c792ea;
+  --primary: #c792ea;
+  --on-primary: #232738;
+  --error: #f07178;
+}

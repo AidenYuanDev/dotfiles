@@ -1,0 +1,48 @@
+/* 在 swaync 默认样式上改：颜色来自 matugen 生成的 colors.css（入口：~/.config/scripts/theme.sh） */
+@import url("file:///etc/xdg/swaync/style.css");
+@import url("colors.css");
+
+* {
+  font-family: "Hack Nerd Font";
+}
+
+:root {
+  --border-radius: 16px;   /* 与窗口圆角一致 */
+}
+
+/* 控制中心外框：和窗口一样的 2px 主色边框 */
+.control-center {
+  border: 2px solid var(--primary);
+  border-radius: var(--border-radius);
+}
+
+/* 弹出的通知：普通用主色边框，紧急用错误色 */
+.notification-row .notification-background .notification {
+  border: 2px solid var(--primary);
+}
+.notification-row .notification-background .notification.critical {
+  border-color: var(--error);
+}
+.notification-row .notification-background .notification.low {
+  border-color: var(--noti-border-color);
+}
+
+/* 快捷按钮：图标大一点，开启的用主色底 */
+.widget-buttons-grid {
+  padding: 8px;
+}
+.widget-buttons-grid flowboxchild > button {
+  font-size: 22px;
+  min-height: 52px;
+  border-radius: 12px;
+}
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.widget-volume > box > label,
+.widget-backlight > label {
+  font-size: 20px;
+  min-width: 32px;
+}

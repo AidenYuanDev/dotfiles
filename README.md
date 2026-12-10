@@ -5,7 +5,8 @@
 - alacritty
 - nvim
 - hyprland (Lua config)
-- waybar
+- waybar (system info, Wi-Fi / Bluetooth menus)
+- swaync (notifications + control center)
 - hyprlock / hypridle / hyprpaper
 - rofi
 

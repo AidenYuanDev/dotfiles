@@ -1,0 +1,115 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "ignore-gtk-theme": true,
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "overlay",
+  "layer-shell": true,
+  "layer-shell-cover-screen": true,
+  "cssPriority": "user",
+  "control-center-margin-top": 12,
+  "control-center-margin-bottom": 12,
+  "control-center-margin-right": 12,
+  "control-center-margin-left": 0,
+  "notification-2fa-action": true,
+  "notification-inline-replies": false,
+  "notification-body-image-height": 100,
+  "notification-body-image-width": 200,
+  "timeout": 5,
+  "timeout-low": 3,
+  "timeout-critical": 0,
+  "fit-to-screen": true,
+  "relative-timestamps": true,
+  "control-center-width": 440,
+  "control-center-height": 600,
+  "notification-window-width": 400,
+  "keyboard-shortcuts": true,
+  "notification-grouping": true,
+  "image-visibility": "when-available",
+  "transition-time": 200,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "text-empty": "没有通知",
+  "script-fail-notify": true,
+  "widgets": [
+    "buttons-grid",
+    "volume",
+    "backlight",
+    "mpris",
+    "title",
+    "dnd",
+    "notifications"
+  ],
+  "widget-config": {
+    "notifications": {
+      "vexpand": true
+    },
+    "title": {
+      "text": "通知",
+      "clear-all-button": true,
+      "button-text": "清空"
+    },
+    "dnd": {
+      "text": "勿扰"
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true,
+      "expand-button-label": "󰅀",
+      "collapse-button-label": "󰅃",
+      "empty-list-label": "没有程序在播放声音"
+    },
+    "backlight": {
+      "label": "󰃠",
+      "device": "nvidia_wmi_ec_backlight",
+      "min": 5
+    },
+    "mpris": {
+      "autohide": true,
+      "show-album-art": "when-available",
+      "blacklist": []
+    },
+    "buttons-grid": {
+      "buttons-per-row": 4,
+      "actions": [
+        {
+          "label": "󰤨",
+          "type": "toggle",
+          "command": "sh -c '~/.config/scripts/swaync-toggle.sh wifi'",
+          "update-command": "sh -c '~/.config/scripts/swaync-toggle.sh wifi status'"
+        },
+        {
+          "label": "󰂯",
+          "type": "toggle",
+          "command": "sh -c '~/.config/scripts/swaync-toggle.sh bt'",
+          "update-command": "sh -c '~/.config/scripts/swaync-toggle.sh bt status'"
+        },
+        {
+          "label": "󰓅",
+          "command": "sh -c '~/.config/scripts/waybar/asus-profile.sh next'"
+        },
+        {
+          "label": "󰌾",
+          "command": "sh -c 'swaync-client -cp; loginctl lock-session'"
+        },
+        {
+          "label": "󰀂",
+          "command": "sh -c 'swaync-client -cp; ~/.config/scripts/rofi-wifi.sh'"
+        },
+        {
+          "label": "󰂳",
+          "command": "sh -c 'swaync-client -cp; rofi-bluetooth -theme ~/.config/rofi/launchers/type-7/style-5.rasi -location 0'"
+        },
+        {
+          "label": "󰘮",
+          "command": "sh -c 'swaync-client -cp; pavucontrol'"
+        },
+        {
+          "label": "󰺮",
+          "command": "sh -c 'swaync-client -cp; sleep 0.3; ~/.config/scripts/snipaste-snip.sh'"
+        }
+      ]
+    }
+  }
+}
