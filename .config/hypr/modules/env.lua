@@ -12,6 +12,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- GTK 主题：显式指定，覆盖 X 时代残留在 systemd 用户环境里的 GTK_THEME=Tokyonight-Dark-BL
 -- （Linger=yes，用户管理器不随会话重启；旧值会让 matugen 的 gtk.css 配色失效）
 hl.env("GTK_THEME", "adw-gtk3-dark")
+-- 同理：会话里残留 QT_QPA_PLATFORMTHEME=qt5ct（未安装），改回与 /etc/environment 一致的 gtk3
+hl.env("QT_QPA_PLATFORMTHEME", "gtk3")
 
 -- 工具包走 Wayland
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
