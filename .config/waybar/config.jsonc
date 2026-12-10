@@ -1,6 +1,9 @@
 // 对应原 polybar：居中工作区圆点，右侧托盘
 {
-    "layer": "top",
+    // 同原 polybar（override-redirect + wm-restack）：放在窗口下层、不占位置，
+    // 空工作区看得到，有窗口时被窗口盖住
+    "layer": "bottom",
+    "exclusive": false,
     "position": "top",
     "height": 44,
     "margin-top": 12,
