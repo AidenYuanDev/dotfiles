@@ -1,0 +1,2 @@
+# Stable path for the NVIDIA dGPU so Hyprland (AQ_DRM_DEVICES) doesn't depend on cardN numbering
+KERNEL=="card*", KERNELS=="0000:01:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/nvidia-dgpu"

@@ -16,6 +16,9 @@ BACKUP_ITEMS=(
   ".config/polybar"
   ".config/rofi"
   ".config/sxhkd"
+  ".config/hypr"
+  ".config/waybar"
+  ".config/systemd/user/sunshine.service.d"
   ".config/fcitx5/conf/classicui.conf"
   ".config/scripts"
   ".config/ccstatusline"
@@ -34,6 +37,8 @@ SYSTEM_ITEMS=(
   "/etc/X11/xorg.conf.d/10-nvidia-drm.conf"
   "/etc/X11/xorg.conf.d/30-virtual-display.conf"
   "/etc/X11/edid/virtual-display-240.bin"
+  "/etc/udev/rules.d/61-nvidia-dgpu-symlink.rules"
+  "/etc/sddm.conf.d/autologin.conf"
 )
 
 # Submodules inside synced dirs: leave them to git, don't copy over them
