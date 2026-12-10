@@ -1,0 +1,14 @@
+# 输入法
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+export XMODIFIERS=@im=fcitx
+export INPUT_METHOD=fcitx
+export GLFW_IM_MODULE=ibus
+
+# chrom
+eval $(/usr/bin/gnome-keyring-daemon --start --components=pkcs11,secrets,ssh)
+export SSH_AUTH_SOCK
+
+
+# Firefox 视频硬解 (NVIDIA VA-API)，关闭 RDD 沙盒；配合 profile 里的 user.js
+export MOZ_DISABLE_RDD_SANDBOX=1

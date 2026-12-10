@@ -10,4 +10,4 @@
 - picom
 - rofi
 
-![preview](/home/aiden/Project/dotfiles/image/preview.png)
+![preview](image/preview.png)
