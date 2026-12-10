@@ -1,11 +1,11 @@
 /* 由 matugen 生成，勿手改；变量含义沿用 rofi/colors/*.rasi */
 * {
-    background:      #24273aFF;
-    background-alt:  #363a4fFF;
-    background-dark: #181926FF;
-    foreground:      #cad3f5FF;
-    selected:        #c6a0f6FF;
-    primary:         #c6a0f6FF;
-    active:          #8aadf4FF;
-    urgent:          #ed8796FF;
+    background:      #292d3eFF;
+    background-alt:  #333748FF;
+    background-dark: #232738FF;
+    foreground:      #ffffffFF;
+    selected:        #c792eaFF;
+    primary:         #c792eaFF;
+    active:          #82aaffFF;
+    urgent:          #f07178FF;
 }

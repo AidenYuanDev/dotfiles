@@ -1,9 +1,8 @@
 #!/bin/bash
-# matugen 生成 NvChad 主题后调用：重新编译 base46 缓存（新开的 nvim 生效），
-# 再通知正在运行的 nvim 重新加载高亮（已开着的 nvim 也立即换色）
+# matugen 生成 nvim 主题文件后：重新编译 NvChad 高亮缓存，并让开着的 nvim 按 chadrc 里的主题重新加载
 nvim --headless "+lua require('base46').load_all_highlights()" +qa >/dev/null 2>&1
 for s in "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/nvim.*.0; do
   [ -S "$s" ] || continue
-  timeout 2 nvim --server "$s" --remote-expr "execute('lua require(\"base46\").load_all_highlights()')" >/dev/null 2>&1 || true
+  timeout 2 nvim --server "$s" --remote-expr "execute('lua package.loaded.chadrc = nil; require(\"nvchad.themes.utils\").reload_theme(require(\"chadrc\").base46.theme)')" >/dev/null 2>&1 || true
 done
 exit 0
