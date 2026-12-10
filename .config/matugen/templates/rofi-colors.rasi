@@ -1,4 +1,4 @@
-/* 由 matugen 生成，勿手改；变量含义沿用 rofi/colors/*.rasi */
+/* 由 matugen 生成，勿手改；变量含义沿用 rofi/colors 下的配色文件（注释里别写斜杠加星号，rofi 会当成嵌套注释） */
 * {
     background:      {{colors.surface_container.default.hex}}FF;
     background-alt:  {{colors.surface_container_high.default.hex}}FF;
