@@ -21,7 +21,7 @@ BACKUP_ITEMS=(
   ".config/ccstatusline"
   ".config/sunshine/sunshine.conf"
   ".config/sunshine/apps.json"
-  ".local/share/fcitx5"
+  ".local/share/fcitx5/themes"
   ".zshrc"
   ".zshenv"
   ".xprofile"
