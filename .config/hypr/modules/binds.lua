@@ -72,8 +72,9 @@ end
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- 截图：ctrl+super+c 选区截到剪贴板，Print 全屏存文件
-hl.bind("CTRL + " .. mod .. " + C", sh('grim -g "$(slurp)" - | wl-copy'))
+-- 截图：ctrl+super+c 用 Snipaste 截图（通过 xdg-desktop-portal 抓屏，可标注/贴图/复制），Print 全屏存文件
+-- Snipaste 自带的全局快捷键在 Wayland 下无效，所以在这里绑
+hl.bind("CTRL + " .. mod .. " + C", sh("Snipaste snip"))
 hl.bind("CTRL + " .. mod .. " + V", sh("Snipaste paste --clipboard"))
 hl.bind("Print", sh('mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screenshots/$(date +%F_%H-%M-%S).png'))
 
