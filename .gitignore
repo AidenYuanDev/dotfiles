@@ -1,2 +1,11 @@
 .local/share/fcitx5/pinyin/
-.config/matugen/current
+
+# matugen 生成的配色文件（每次换主题都会重写；新机器上运行 ~/.config/scripts/theme.sh 按 .config/matugen/current 生成）
+.config/gtk-3.0/gtk.css
+.config/gtk-4.0/gtk.css
+.config/hypr/hyprlock-colors.conf
+.config/hypr/modules/colors.lua
+.config/kitty/matugen-colors.conf
+.config/rofi/colors/matugen.rasi
+.config/swaync/colors.css
+.config/waybar/colors.css
