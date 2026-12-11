@@ -89,6 +89,10 @@ hl.bind("Print", sh('mkdir -p ~/Pictures/Screenshots && grim ~/Pictures/Screensh
 hl.bind("ALT + F2", sh("~/.config/scripts/waybar/asus-profile.sh show"), { desc = "显示当前性能模式" })
 hl.bind("ALT + F3", sh("~/.config/scripts/waybar/asus-profile.sh next"), { desc = "切换性能模式" })
 
+-- 主题（同 nvim 里的 <leader>tc：NvChad 主题，桌面和终端跟着换）
+hl.bind("CTRL + ALT + T",         sh("~/.config/scripts/theme-pick.sh"), { desc = "切换主题" })
+hl.bind("CTRL + ALT + SHIFT + T", sh("~/.config/scripts/theme-pick.sh"))  -- 串流客户端（Sunshine 虚拟键盘）发字母时会带上 Shift
+
 -- 快捷键列表（从这里的 desc 生成）
 hl.bind(mod .. " + slash", sh("~/.config/scripts/keybinds.sh"), { desc = "快捷键列表" })
 
