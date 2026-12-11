@@ -26,6 +26,7 @@ BACKUP_ITEMS=(
   ".config/systemd/user/app-dev.lizardbyte.app.Sunshine.service.d"
   ".config/systemd/user/swaync.service.d"
   ".config/fcitx5/conf/classicui.conf"
+  ".config/fontconfig/fonts.conf"
   ".config/scripts"
   ".config/ccstatusline"
   ".config/sunshine/sunshine.conf"
