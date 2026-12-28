@@ -34,6 +34,7 @@ BACKUP_ITEMS=(
   ".local/share/fcitx5/themes"
   ".zshrc"
   ".zshenv"
+  ".p10k.zsh"
 )
 
 # Absolute system paths, stored under etc/ in the repo (restore with sudo)
