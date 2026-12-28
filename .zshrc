@@ -32,7 +32,18 @@ alias make='make -j$(nproc)'
 
 #Use kitty ssh integration when inside kitty terminal
 if [[ "$TERM" == "xterm-kitty" ]]; then
-    alias ssh="kitty +kitten ssh"
+    # kitten ssh needs a POSIX sh on the remote; Windows hosts don't have one
+    # 主机名单 plain_ssh_hosts 在 local.zsh 里，不进仓库
+    [[ -r ~/.config/zsh/local.zsh ]] && source ~/.config/zsh/local.zsh
+    ssh() {
+        local a h
+        for a in "$@"; do
+            for h in $plain_ssh_hosts; do
+                [[ "${a#*@}" == ${~h} ]] && { command ssh "$@"; return }
+            done
+        done
+        kitty +kitten ssh "$@"
+    }
 fi
 
 # ============================================================
@@ -49,3 +60,9 @@ cmake() {
 
 # Created by `pipx` on 2026-07-04 03:07:33
 export PATH="$PATH:/home/aiden/.local/bin"
+
+# zstd 压缩默认用满物理核（默认只开 4 线程）
+export ZSTD_NBTHREADS=0
+
+# go install 装的工具（GOPATH 已挪到 ~/.local/share/go）
+export PATH="$HOME/.local/share/go/bin:$PATH"
