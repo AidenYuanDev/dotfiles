@@ -1,4 +1,4 @@
-// 左：时钟｜中：工作区圆点｜右：托盘、通知（点击打开控制中心：Wi-Fi、蓝牙、音量、亮度、性能模式等都在里面）
+// 左：时钟｜中：工作区圆点｜右：托盘、通知（点击打开控制中心：Wi-Fi、蓝牙、音量、亮度、电量等都在里面）
 {
     // 同原 polybar（override-redirect + wm-restack）：放在窗口下层、不占位置，
     // 空工作区看得到，有窗口时被窗口盖住
@@ -48,7 +48,7 @@
         "return-type": "json",
         "exec-if": "which swaync-client",
         "exec": "swaync-client -swb",
-        "on-click": "swaync-client -t -sw",
+        "on-click": "~/.config/scripts/swaync-panel.sh",
         "on-click-right": "swaync-client -d -sw",
         "escape": true
     }

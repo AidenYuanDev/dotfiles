@@ -101,6 +101,10 @@
   margin: 3px;
   border-radius: 12px;
 }
+/* 电量按钮（第 3 个）：带百分比，字小一点，免得把这一列撑宽 */
+.widget-buttons-grid flowboxchild:nth-child(3) > button {
+  font-size: 14px;
+}
 .widget-buttons-grid flowboxchild > button.toggle:checked {
   background: var(--primary);
   color: var(--on-primary);

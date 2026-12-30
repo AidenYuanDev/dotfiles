@@ -86,8 +86,8 @@
           "update-command": "sh -c '~/.config/scripts/swaync-toggle.sh bt status'"
         },
         {
-          "label": "󰓅",
-          "command": "sh -c '~/.config/scripts/waybar/asus-profile.sh next'"
+          "label": "󰁹",
+          "command": "sh -c '~/.config/scripts/battery.sh show'"
         },
         {
           "label": "󰌾",

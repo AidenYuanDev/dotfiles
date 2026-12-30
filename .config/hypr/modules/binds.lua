@@ -97,7 +97,7 @@ hl.bind("CTRL + ALT + SHIFT + T", sh("~/.config/scripts/theme-pick.sh"))  -- 串
 hl.bind(mod .. " + slash", sh("~/.config/scripts/keybinds.sh"), { desc = "快捷键列表" })
 
 -- 控制中心（swaync）：开关面板 / 勿扰
-hl.bind(mod .. " + N",         sh("swaync-client -t -sw"), { desc = "控制中心" })
+hl.bind(mod .. " + N",         sh("~/.config/scripts/swaync-panel.sh"), { desc = "控制中心" })
 hl.bind(mod .. " + SHIFT + N", sh("swaync-client -d -sw"), { desc = "勿扰模式" })
 
 -- 音量 / 亮度 / 媒体
